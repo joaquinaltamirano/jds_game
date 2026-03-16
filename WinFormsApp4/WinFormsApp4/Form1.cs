@@ -10,7 +10,15 @@ namespace WinFormsApp4
             Tiro,
             Intrascendente
         }
+        public enum EstadoBoton
+        {
+            Esperando,
+            Participar,
+            SegundoTiempo,
+            Final
+        }
 
+        public EstadoBoton estadoActual = EstadoBoton.Esperando;
         public TipoJugada jugadaActual = TipoJugada.Intrascendente;
         public Form1()
         {
@@ -22,21 +30,25 @@ namespace WinFormsApp4
             switch (estado)
             {
                 case "ESPERANDO":
+                    estadoActual = EstadoBoton.Esperando;
                     btn_Participar.Text = "Esperando jugada...";
                     btn_Participar.Enabled = false;
                     btn_Participar.BackColor = Color.Gray;
                     break;
                 case "PARTICIPAR":
+                    estadoActual = EstadoBoton.Participar;
                     btn_Participar.Text = "¡PARTICIPAR!";
                     btn_Participar.Enabled = true;
                     btn_Participar.BackColor = Color.MediumSeaGreen;
                     break;
                 case "SEGUNDO_TIEMPO":
+                    estadoActual = EstadoBoton.SegundoTiempo;
                     btn_Participar.Text = "Comenzar Segundo Tiempo";
                     btn_Participar.Enabled = true;
                     btn_Participar.BackColor = Color.LightBlue;
                     break;
                 case "FINAL":
+                    estadoActual = EstadoBoton.Final;
                     btn_Participar.Text = "Finalizar Partido";
                     btn_Participar.Enabled = true;
                     btn_Participar.BackColor = Color.LightBlue;
@@ -155,11 +167,11 @@ namespace WinFormsApp4
         private void btn_Participar_Click(object sender, EventArgs e)
         {
             btn_Participar.Enabled = false;
-            if (btn_Participar.Text == "¡PARTICIPAR!")
+            if (estadoActual == EstadoBoton.Participar)
             {
                 resolverJugada(jugadaActual);
             }
-            if (btn_Participar.Text == "Comenzar Segundo Tiempo")
+            if (estadoActual == EstadoBoton.SegundoTiempo)
             {
                 btn_Participar.Enabled = false;
                 actualizar_EstadoBoton("ESPERANDO");
@@ -167,7 +179,7 @@ namespace WinFormsApp4
                 timerPartido.Start();
                 timerEventos.Start();
             }
-            if (btn_Participar.Text == "Finalizar Partido")
+            if (estadoActual == EstadoBoton.Final)
             {
                 //aun no sabemos
             }
