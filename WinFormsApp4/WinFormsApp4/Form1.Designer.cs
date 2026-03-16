@@ -35,9 +35,9 @@
             tiempo_relatoPrincipal = new Label();
             tiempo_relatoSecundario = new Label();
             pantallaPrincipal = new Panel();
+            label1 = new Label();
             tiempo = new Label();
             marcador = new Panel();
-            label1 = new Label();
             panel1 = new Panel();
             btn_jugarPartido = new Button();
             QTE_TIRO = new Panel();
@@ -70,17 +70,17 @@
             // label_relatoPrincipal
             // 
             label_relatoPrincipal.AutoSize = true;
-            label_relatoPrincipal.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label_relatoPrincipal.Location = new Point(59, 190);
+            label_relatoPrincipal.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label_relatoPrincipal.Location = new Point(45, 196);
             label_relatoPrincipal.Name = "label_relatoPrincipal";
-            label_relatoPrincipal.Size = new Size(177, 25);
+            label_relatoPrincipal.Size = new Size(164, 19);
             label_relatoPrincipal.TabIndex = 1;
             label_relatoPrincipal.Text = "RELATO PRINCIPAL";
             // 
             // label_relatoSecundario
             // 
             label_relatoSecundario.AutoSize = true;
-            label_relatoSecundario.Location = new Point(63, 172);
+            label_relatoSecundario.Location = new Point(48, 173);
             label_relatoSecundario.Name = "label_relatoSecundario";
             label_relatoSecundario.Size = new Size(102, 15);
             label_relatoSecundario.TabIndex = 2;
@@ -90,7 +90,7 @@
             // 
             tiempo_relatoPrincipal.AutoSize = true;
             tiempo_relatoPrincipal.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            tiempo_relatoPrincipal.Location = new Point(21, 190);
+            tiempo_relatoPrincipal.Location = new Point(8, 190);
             tiempo_relatoPrincipal.Name = "tiempo_relatoPrincipal";
             tiempo_relatoPrincipal.Size = new Size(39, 25);
             tiempo_relatoPrincipal.TabIndex = 3;
@@ -99,7 +99,7 @@
             // tiempo_relatoSecundario
             // 
             tiempo_relatoSecundario.AutoSize = true;
-            tiempo_relatoSecundario.Location = new Point(28, 172);
+            tiempo_relatoSecundario.Location = new Point(14, 173);
             tiempo_relatoSecundario.Name = "tiempo_relatoSecundario";
             tiempo_relatoSecundario.Size = new Size(22, 15);
             tiempo_relatoSecundario.TabIndex = 4;
@@ -122,6 +122,15 @@
             pantallaPrincipal.TabIndex = 5;
             pantallaPrincipal.Visible = false;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(215, 55);
+            label1.Name = "label1";
+            label1.Size = new Size(38, 15);
+            label1.TabIndex = 8;
+            label1.Text = "label1";
+            // 
             // tiempo
             // 
             tiempo.AutoSize = true;
@@ -138,15 +147,6 @@
             marcador.Name = "marcador";
             marcador.Size = new Size(130, 37);
             marcador.TabIndex = 5;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(215, 55);
-            label1.Name = "label1";
-            label1.Size = new Size(38, 15);
-            label1.TabIndex = 8;
-            label1.Text = "label1";
             // 
             // panel1
             // 
