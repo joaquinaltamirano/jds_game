@@ -17,6 +17,14 @@ namespace WinFormsApp4
             SegundoTiempo,
             Final
         }
+        enum TipoEvento
+        {
+            Intrascendente,
+            AtaquePropio,
+            AtaqueRival,
+            Participable,
+            Ambiente
+        }
 
         public EstadoBoton estadoActual = EstadoBoton.Esperando;
         public TipoJugada jugadaActual = TipoJugada.Intrascendente;
@@ -87,11 +95,77 @@ namespace WinFormsApp4
 
         public void displayRelato(bool participable, TipoJugada tipo, bool? resultado = null)
         {
+            //  CADA LISTA SEGUN EL TIPO DE RELATO  //
+
+            //relatos intrascendentes
+            List<string> relatosIntrascendentes = new List<string>
+            {
+                "Partido planchado che...",
+                "La gente alienta en la tribuna",
+                "Mucho pase atrás... a ver si atacan",
+                "Intentan por la banda..."
+            };
+
+            List<string> relatosPrevioRegate = new List<string>
+            {
+                "Se anima batalla...",
+                "Batalla encara y...",
+                "Batalla tira una gambeta",
+                "Y si le sale? Batalla encara"
+            };
+
+
+            List<string> relatosPrevioTiro = new List<string>
+            {
+                "¡Atencion, Batalla!",
+                "Batalla se perfila y...",
+                "Batalla al arco y...",
+                "Remate de batalla..."
+            };
+
+
+            List<string> relatosRegateExitoso = new List<string>
+            {
+                "¡PERO QUE DISTINGUIDO, NENE!",
+                "Uy pero mira la que tiró Batalla",
+                "Batalla pasa como un tren y arranca por la banda",
+                "Excelsio regate de Batalla"
+            };
+
+            List<string> relatosRegateFallido = new List<string>
+            {
+                "... pero la pierde",
+                "Falla el regate. Pelota en manos del rival",
+                "... pero se cae solo",
+                "¡Casi! Batalla se acomoda para recuperar"
+            };
+
+
+            List<string> relatosTiroExitoso = new List<string>
+            {
+                "¡GOOOOOOOOOOOOOOOOL!",
+                "¡GOLAAAAZO NENEEEE!",
+                "¡GAAAAAAAAAAAAAALLLL!",
+                "¡CANTALO CANTALO CANTALO!"
+            };
+
+            List<string> relatosTiroFallido = new List<string>
+            {
+                "¡AFOEEEEEEEERA!",
+                "Ancho y afuera, puede pasar.",
+                "Cerquita, pero saque arco.",
+                "La bola se va alta. Se reacomoda el equipo."
+            };
+
+            //////////////////////////////////////////
+
+
+
             tiempo_relatoPrincipal.Text = tiempo.Text;
 
             if (!participable)
             {
-                label_relatoPrincipal.Text = "Jugada Intrascendente";
+                label_relatoPrincipal.Text = Pick(relatosIntrascendentes);
                 return;
 
             }
@@ -99,19 +173,19 @@ namespace WinFormsApp4
             // si no hay resultado todavía, muestra la previa
             if (resultado == null)
             {
-                if (tipo == TipoJugada.Tiro) label_relatoPrincipal.Text = "Batalla dispara y...";
-                else if (tipo == TipoJugada.Regate) label_relatoPrincipal.Text = "Batalla encara y...";
+                if (tipo == TipoJugada.Tiro) label_relatoPrincipal.Text = Pick(relatosPrevioTiro);
+                else if (tipo == TipoJugada.Regate) label_relatoPrincipal.Text = Pick(relatosPrevioRegate); ;
             }
             // si ya hay resultado, muestra el desenlace
             else
             {
                 if (tipo == TipoJugada.Regate)
                 {
-                    label_relatoPrincipal.Text = (bool)resultado ? "¡PERO QUE DISTINGUIDO BATALLA!" : "Batalla pierde la pelota";
+                    label_relatoPrincipal.Text = (bool)resultado ? Pick(relatosRegateExitoso) : Pick(relatosRegateFallido);
                 }
                 else if (tipo == TipoJugada.Tiro)
                 {
-                    label_relatoPrincipal.Text = (bool)resultado ? "¡GAAAAAAAAAAAALL!" : "Ancho y afuera. ";
+                    label_relatoPrincipal.Text = (bool)resultado ? Pick(relatosTiroExitoso) : Pick(relatosTiroFallido);
                 }
             }
         }
@@ -128,6 +202,10 @@ namespace WinFormsApp4
             }
         }
 
+        string Pick(List<string> lista)
+        {
+            return lista[rnd.Next(lista.Count)];
+        }
         private void btn_jugarPartido_Click(object sender, EventArgs e)
         {
             pantallaPrincipal.Visible = true;
