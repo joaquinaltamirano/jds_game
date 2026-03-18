@@ -75,8 +75,9 @@ namespace WinFormsApp4
         {
             int evento = rnd.Next(100);
 
-            if (evento < 69)
+            if (evento < 50)
             {
+                jugadaActual = (TipoJugada)rnd.Next(0, 2);
                 displayRelato(false, TipoJugada.Intrascendente); //jugada no participable
                 actualizar_EstadoBoton("ESPERANDO");
             }
@@ -158,9 +159,7 @@ namespace WinFormsApp4
             };
 
             //////////////////////////////////////////
-
-
-
+            
             tiempo_relatoPrincipal.Text = tiempo.Text;
 
             if (!participable)
@@ -305,6 +304,11 @@ namespace WinFormsApp4
             actualizar_EstadoBoton("ESPERANDO");
             timerPartido.Start();
             timerEventos.Start();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

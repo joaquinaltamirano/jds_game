@@ -29,15 +29,22 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             btn_Participar = new Button();
             label_relatoPrincipal = new Label();
             label_relatoSecundario = new Label();
             tiempo_relatoPrincipal = new Label();
             tiempo_relatoSecundario = new Label();
             pantallaPrincipal = new Panel();
-            label1 = new Label();
+            pictureBox1 = new PictureBox();
             tiempo = new Label();
             marcador = new Panel();
+            guion = new Label();
+            equipoVisitante = new Label();
+            equipoLocal_resultado = new Label();
+            equipoVisitante_nombre = new Label();
+            equipoLocal_nombre = new Label();
+            label1 = new Label();
             panel1 = new Panel();
             btn_jugarPartido = new Button();
             QTE_TIRO = new Panel();
@@ -49,6 +56,8 @@
             timerPartido = new System.Windows.Forms.Timer(components);
             timerEventos = new System.Windows.Forms.Timer(components);
             pantallaPrincipal.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            marcador.SuspendLayout();
             panel1.SuspendLayout();
             QTE_TIRO.SuspendLayout();
             QTE_REGATE.SuspendLayout();
@@ -59,7 +68,7 @@
             btn_Participar.BackColor = Color.Gray;
             btn_Participar.Enabled = false;
             btn_Participar.FlatStyle = FlatStyle.Flat;
-            btn_Participar.Location = new Point(49, 333);
+            btn_Participar.Location = new Point(48, 332);
             btn_Participar.Name = "btn_Participar";
             btn_Participar.Size = new Size(177, 29);
             btn_Participar.TabIndex = 0;
@@ -69,11 +78,11 @@
             // 
             // label_relatoPrincipal
             // 
-            label_relatoPrincipal.AutoSize = true;
             label_relatoPrincipal.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label_relatoPrincipal.Location = new Point(45, 196);
+            label_relatoPrincipal.MaximumSize = new Size(200, 0);
             label_relatoPrincipal.Name = "label_relatoPrincipal";
-            label_relatoPrincipal.Size = new Size(164, 19);
+            label_relatoPrincipal.Size = new Size(200, 53);
             label_relatoPrincipal.TabIndex = 1;
             label_relatoPrincipal.Text = "RELATO PRINCIPAL";
             // 
@@ -108,7 +117,7 @@
             // pantallaPrincipal
             // 
             pantallaPrincipal.BorderStyle = BorderStyle.Fixed3D;
-            pantallaPrincipal.Controls.Add(label1);
+            pantallaPrincipal.Controls.Add(pictureBox1);
             pantallaPrincipal.Controls.Add(tiempo);
             pantallaPrincipal.Controls.Add(marcador);
             pantallaPrincipal.Controls.Add(label_relatoPrincipal);
@@ -122,20 +131,21 @@
             pantallaPrincipal.TabIndex = 5;
             pantallaPrincipal.Visible = false;
             // 
-            // label1
+            // pictureBox1
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(215, 55);
-            label1.Name = "label1";
-            label1.Size = new Size(38, 15);
-            label1.TabIndex = 8;
-            label1.Text = "label1";
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(4, 18);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(24, 29);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 7;
+            pictureBox1.TabStop = false;
             // 
             // tiempo
             // 
             tiempo.AutoSize = true;
             tiempo.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            tiempo.Location = new Point(18, 17);
+            tiempo.Location = new Point(28, 17);
             tiempo.Name = "tiempo";
             tiempo.Size = new Size(50, 32);
             tiempo.TabIndex = 6;
@@ -143,15 +153,80 @@
             // 
             // marcador
             // 
-            marcador.Location = new Point(123, 15);
+            marcador.BorderStyle = BorderStyle.FixedSingle;
+            marcador.Controls.Add(guion);
+            marcador.Controls.Add(equipoVisitante);
+            marcador.Controls.Add(equipoLocal_resultado);
+            marcador.Controls.Add(equipoVisitante_nombre);
+            marcador.Controls.Add(equipoLocal_nombre);
+            marcador.Location = new Point(112, 14);
             marcador.Name = "marcador";
-            marcador.Size = new Size(130, 37);
+            marcador.Size = new Size(144, 37);
             marcador.TabIndex = 5;
+            // 
+            // guion
+            // 
+            guion.AutoSize = true;
+            guion.Font = new Font("Brick Records", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            guion.Location = new Point(64, 9);
+            guion.Name = "guion";
+            guion.Size = new Size(17, 19);
+            guion.TabIndex = 4;
+            guion.Text = "-";
+            // 
+            // equipoVisitante
+            // 
+            equipoVisitante.AutoSize = true;
+            equipoVisitante.Font = new Font("Brick Records", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            equipoVisitante.Location = new Point(82, 11);
+            equipoVisitante.Name = "equipoVisitante";
+            equipoVisitante.Size = new Size(20, 19);
+            equipoVisitante.TabIndex = 3;
+            equipoVisitante.Text = "0";
+            // 
+            // equipoLocal_resultado
+            // 
+            equipoLocal_resultado.AutoSize = true;
+            equipoLocal_resultado.Font = new Font("Brick Records", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            equipoLocal_resultado.Location = new Point(46, 11);
+            equipoLocal_resultado.Name = "equipoLocal_resultado";
+            equipoLocal_resultado.Size = new Size(20, 19);
+            equipoLocal_resultado.TabIndex = 2;
+            equipoLocal_resultado.Text = "0";
+            // 
+            // equipoVisitante_nombre
+            // 
+            equipoVisitante_nombre.AutoSize = true;
+            equipoVisitante_nombre.Font = new Font("Brick Records", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            equipoVisitante_nombre.Location = new Point(103, 11);
+            equipoVisitante_nombre.Name = "equipoVisitante_nombre";
+            equipoVisitante_nombre.Size = new Size(39, 19);
+            equipoVisitante_nombre.TabIndex = 1;
+            equipoVisitante_nombre.Text = "VIS";
+            // 
+            // equipoLocal_nombre
+            // 
+            equipoLocal_nombre.AutoSize = true;
+            equipoLocal_nombre.Font = new Font("Brick Records", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            equipoLocal_nombre.Location = new Point(1, 11);
+            equipoLocal_nombre.Name = "equipoLocal_nombre";
+            equipoLocal_nombre.Size = new Size(44, 19);
+            equipoLocal_nombre.TabIndex = 0;
+            equipoLocal_nombre.Text = "LOC";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(-1, -2);
+            label1.Name = "label1";
+            label1.Size = new Size(38, 15);
+            label1.TabIndex = 8;
+            label1.Text = "label1";
             // 
             // panel1
             // 
             panel1.Controls.Add(btn_jugarPartido);
-            panel1.Location = new Point(381, 226);
+            panel1.Location = new Point(66, 12);
             panel1.Name = "panel1";
             panel1.Size = new Size(288, 431);
             panel1.TabIndex = 7;
@@ -243,18 +318,24 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(709, 450);
+            Controls.Add(label1);
             Controls.Add(QTE_TIRO);
             Controls.Add(panel1);
             Controls.Add(QTE_REGATE);
             Controls.Add(pantallaPrincipal);
             Name = "Form1";
             Text = "Form1";
+            Load += Form1_Load;
             pantallaPrincipal.ResumeLayout(false);
             pantallaPrincipal.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            marcador.ResumeLayout(false);
+            marcador.PerformLayout();
             panel1.ResumeLayout(false);
             QTE_TIRO.ResumeLayout(false);
             QTE_REGATE.ResumeLayout(false);
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -278,5 +359,11 @@
         private Button btn_fallarRegate;
         private Button btn_Regatear;
         private Label label1;
+        private Label equipoLocal_nombre;
+        private PictureBox pictureBox1;
+        private Label guion;
+        private Label equipoVisitante;
+        private Label equipoLocal_resultado;
+        private Label equipoVisitante_nombre;
     }
 }
