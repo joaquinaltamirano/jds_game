@@ -36,11 +36,12 @@
             tiempo_relatoPrincipal = new Label();
             tiempo_relatoSecundario = new Label();
             pantallaPrincipal = new Panel();
+            jugar_again = new Button();
             pictureBox1 = new PictureBox();
             tiempo = new Label();
             marcador = new Panel();
             guion = new Label();
-            equipoVisitante = new Label();
+            equipoVisitante_resultado = new Label();
             equipoLocal_resultado = new Label();
             equipoVisitante_nombre = new Label();
             equipoLocal_nombre = new Label();
@@ -68,9 +69,9 @@
             btn_Participar.BackColor = Color.Gray;
             btn_Participar.Enabled = false;
             btn_Participar.FlatStyle = FlatStyle.Flat;
-            btn_Participar.Location = new Point(48, 332);
+            btn_Participar.Location = new Point(28, 299);
             btn_Participar.Name = "btn_Participar";
-            btn_Participar.Size = new Size(177, 29);
+            btn_Participar.Size = new Size(217, 29);
             btn_Participar.TabIndex = 0;
             btn_Participar.Text = "Esperando jugada...";
             btn_Participar.UseVisualStyleBackColor = false;
@@ -117,6 +118,8 @@
             // pantallaPrincipal
             // 
             pantallaPrincipal.BorderStyle = BorderStyle.Fixed3D;
+            pantallaPrincipal.Controls.Add(jugar_again);
+            pantallaPrincipal.Controls.Add(btn_Participar);
             pantallaPrincipal.Controls.Add(pictureBox1);
             pantallaPrincipal.Controls.Add(tiempo);
             pantallaPrincipal.Controls.Add(marcador);
@@ -124,12 +127,24 @@
             pantallaPrincipal.Controls.Add(tiempo_relatoSecundario);
             pantallaPrincipal.Controls.Add(tiempo_relatoPrincipal);
             pantallaPrincipal.Controls.Add(label_relatoSecundario);
-            pantallaPrincipal.Controls.Add(btn_Participar);
             pantallaPrincipal.Location = new Point(66, 12);
             pantallaPrincipal.Name = "pantallaPrincipal";
             pantallaPrincipal.Size = new Size(274, 399);
             pantallaPrincipal.TabIndex = 5;
             pantallaPrincipal.Visible = false;
+            // 
+            // jugar_again
+            // 
+            jugar_again.BackColor = Color.Gray;
+            jugar_again.Enabled = false;
+            jugar_again.FlatStyle = FlatStyle.Flat;
+            jugar_again.Location = new Point(28, 334);
+            jugar_again.Name = "jugar_again";
+            jugar_again.Size = new Size(217, 29);
+            jugar_again.TabIndex = 8;
+            jugar_again.Text = "Volver a Jugar";
+            jugar_again.UseVisualStyleBackColor = false;
+            jugar_again.Click += jugar_again_Click;
             // 
             // pictureBox1
             // 
@@ -155,11 +170,11 @@
             // 
             marcador.BorderStyle = BorderStyle.FixedSingle;
             marcador.Controls.Add(guion);
-            marcador.Controls.Add(equipoVisitante);
+            marcador.Controls.Add(equipoVisitante_resultado);
             marcador.Controls.Add(equipoLocal_resultado);
             marcador.Controls.Add(equipoVisitante_nombre);
             marcador.Controls.Add(equipoLocal_nombre);
-            marcador.Location = new Point(112, 14);
+            marcador.Location = new Point(118, 14);
             marcador.Name = "marcador";
             marcador.Size = new Size(144, 37);
             marcador.TabIndex = 5;
@@ -174,15 +189,15 @@
             guion.TabIndex = 4;
             guion.Text = "-";
             // 
-            // equipoVisitante
+            // equipoVisitante_resultado
             // 
-            equipoVisitante.AutoSize = true;
-            equipoVisitante.Font = new Font("Brick Records", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            equipoVisitante.Location = new Point(82, 11);
-            equipoVisitante.Name = "equipoVisitante";
-            equipoVisitante.Size = new Size(20, 19);
-            equipoVisitante.TabIndex = 3;
-            equipoVisitante.Text = "0";
+            equipoVisitante_resultado.AutoSize = true;
+            equipoVisitante_resultado.Font = new Font("Brick Records", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            equipoVisitante_resultado.Location = new Point(82, 11);
+            equipoVisitante_resultado.Name = "equipoVisitante_resultado";
+            equipoVisitante_resultado.Size = new Size(20, 19);
+            equipoVisitante_resultado.TabIndex = 3;
+            equipoVisitante_resultado.Text = "0";
             // 
             // equipoLocal_resultado
             // 
@@ -362,8 +377,9 @@
         private Label equipoLocal_nombre;
         private PictureBox pictureBox1;
         private Label guion;
-        private Label equipoVisitante;
+        private Label equipoVisitante_resultado;
         private Label equipoLocal_resultado;
         private Label equipoVisitante_nombre;
+        private Button jugar_again;
     }
 }

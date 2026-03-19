@@ -1,9 +1,11 @@
-namespace WinFormsApp4
+﻿namespace WinFormsApp4
 {
     public partial class Form1 : Form
     {
         Random rnd = new Random();
         public int tiempoPartido;
+        public int golesNosotros = 0;
+        public int golesRival = 0;
         public enum TipoJugada
         {
             Regate,
@@ -28,11 +30,55 @@ namespace WinFormsApp4
 
         public EstadoBoton estadoActual = EstadoBoton.Esperando;
         public TipoJugada jugadaActual = TipoJugada.Intrascendente;
+
         public Form1()
         {
             InitializeComponent();
         }
 
+        void lanzarEvento()
+        {
+            // ACÁ TENGO QUE SETEAR SÍ: 
+            // EL EVENTO A SUCEDER ES:
+            //UN INTRASCENDENTE (AMBIENTE O "FALSO ATAQUE" O RELLENOS {tocan por el medio})
+            //O BIEN UNA TENTATIVA DE ATAQUE (SI ES DEL RIVAL, MOSTRAMOS LA PREVIA DEL ATAQUE... ESPERAMOS... Y RESOLVEMOS {GOL : NO GOL}
+            //(SI ES DE NOSOTROS HAY DOS CAMINOS: HACEMOS LO MISMO O TOCA PARTICIPAR Y DEFINIR UNO CON LOS QTE EL RESULTADO)
+            int roll = rnd.Next(100);
+
+            if (roll >= 50)
+            {
+                jugadaActual = rnd.Next(2) == 0 ? TipoJugada.Regate : TipoJugada.Tiro;
+
+                displayRelato(true, jugadaActual);
+
+                timerEventos.Stop();
+                timerPartido.Stop();
+
+                actualizar_EstadoBoton("PARTICIPAR");
+                return;
+            }
+
+            int subRoll = rnd.Next(100);
+
+            if (subRoll < 40)
+            {
+                eventoIntrascendente();
+            }
+            else if (subRoll < 70)
+            {
+                ataquePropio();
+            }
+            else
+            {
+                ataqueRival();
+            }
+        }
+
+        private void actualizarMarcador()
+        {
+            equipoLocal_resultado.Text = golesNosotros.ToString();
+            equipoVisitante_resultado.Text = golesRival.ToString();
+        }
         private void actualizar_EstadoBoton(string estado)
         {
             switch (estado)
@@ -45,7 +91,7 @@ namespace WinFormsApp4
                     break;
                 case "PARTICIPAR":
                     estadoActual = EstadoBoton.Participar;
-                    btn_Participar.Text = "�PARTICIPAR!";
+                    btn_Participar.Text = "¡PARTICIPAR!";
                     btn_Participar.Enabled = true;
                     btn_Participar.BackColor = Color.MediumSeaGreen;
                     break;
@@ -67,31 +113,12 @@ namespace WinFormsApp4
         {
             tiempoPartido = 0;
 
+            //llamo a displayRelatos y le mando un parámetro para q sepa q recien empieza el partido
+            //acá tendria que tener un delay o algo que me dé tiempo a leer la bienvenida
+            //y luego seguimos el flujo (será el mismo timerEventos quien se encargue de reemplazar el
+            //texto de bienvenida por el de la primer jugada en concreto (o eso creo)
             timerPartido.Start();
             timerEventos.Start();
-
-        }
-        void lanzarEvento()
-        {
-            int evento = rnd.Next(100);
-
-            if (evento < 50)
-            {
-                jugadaActual = (TipoJugada)rnd.Next(0, 2);
-                displayRelato(false, TipoJugada.Intrascendente); //jugada no participable
-                actualizar_EstadoBoton("ESPERANDO");
-            }
-            else
-            {
-                jugadaActual = (TipoJugada)rnd.Next(0, 2);
-                displayRelato(true, jugadaActual);
-                timerEventos.Stop();
-                timerPartido.Stop();
-
-                //activa el boton
-                actualizar_EstadoBoton("PARTICIPAR");
-                btn_Participar.Enabled = true;
-            }
         }
 
         public void displayRelato(bool participable, TipoJugada tipo, bool? resultado = null)
@@ -103,7 +130,7 @@ namespace WinFormsApp4
             {
                 "Partido planchado che...",
                 "La gente alienta en la tribuna",
-                "Mucho pase atr�s... a ver si atacan",
+                "Mucho pase atrás... a ver si atacan",
                 "Intentan por la banda..."
             };
 
@@ -118,7 +145,7 @@ namespace WinFormsApp4
 
             List<string> relatosPrevioTiro = new List<string>
             {
-                "�Atencion, Batalla!",
+                "¡Atencion, Batalla!",
                 "Batalla se perfila y...",
                 "Batalla al arco y...",
                 "Remate de batalla..."
@@ -127,8 +154,8 @@ namespace WinFormsApp4
 
             List<string> relatosRegateExitoso = new List<string>
             {
-                "�PERO QUE DISTINGUIDO, NENE!",
-                "Uy pero mira la que tir� Batalla",
+                "¡PERO QUE DISTINGUIDO, NENE!",
+                "Uy pero mira la que tiró Batalla",
                 "Batalla pasa como un tren y arranca por la banda",
                 "Excelsio regate de Batalla"
             };
@@ -138,28 +165,28 @@ namespace WinFormsApp4
                 "... pero la pierde",
                 "Falla el regate. Pelota en manos del rival",
                 "... pero se cae solo",
-                "�Casi! Batalla se acomoda para recuperar"
+                "¡Casi! Batalla se acomoda para recuperar"
             };
 
 
             List<string> relatosTiroExitoso = new List<string>
             {
-                "�GOOOOOOOOOOOOOOOOL!",
-                "�GOLAAAAZO NENEEEE!",
-                "�GAAAAAAAAAAAAAALLLL!",
-                "�CANTALO CANTALO CANTALO!"
+                "¡GOOOOOOOOOOOOOOOOL!",
+                "¡GOLAAAAZO NENEEEE!",
+                "¡GAAAAAAAAAAAAAALLLL!",
+                "¡CANTALO CANTALO CANTALO!"
             };
 
             List<string> relatosTiroFallido = new List<string>
             {
-                "�AFOEEEEEEEERA!",
+                "¡AFOEEEEEEEERA!",
                 "Ancho y afuera, puede pasar.",
                 "Cerquita, pero saque arco.",
                 "La bola se va alta. Se reacomoda el equipo."
             };
 
             //////////////////////////////////////////
-            
+
             tiempo_relatoPrincipal.Text = tiempo.Text;
 
             if (!participable)
@@ -169,7 +196,7 @@ namespace WinFormsApp4
 
             }
 
-            // si no hay resultado todav�a, muestra la previa
+            // si no hay resultado todavía, muestra la previa
             if (resultado == null)
             {
                 if (tipo == TipoJugada.Tiro) label_relatoPrincipal.Text = Pick(relatosPrevioTiro);
@@ -205,21 +232,75 @@ namespace WinFormsApp4
         {
             return lista[rnd.Next(lista.Count)];
         }
+
+        void eventoIntrascendente()
+        {
+            displayRelato(false, TipoJugada.Intrascendente);
+            actualizar_EstadoBoton("ESPERANDO");
+        }
+
+        void ataquePropio()
+        {
+            // previa
+            label_relatoPrincipal.Text = "¡Se viene el equipo!";
+            tiempo_relatoPrincipal.Text = tiempo.Text;
+
+            // resolver después de un pequeño delay (opcional más adelante)
+            bool gol = rnd.Next(100) < 30; // 30% gol
+
+            if (gol)
+            {
+                golesNosotros++;
+                actualizarMarcador();
+                label_relatoPrincipal.Text = "¡GOOOOL DEL EQUIPO!";
+            }
+            else
+            {
+                label_relatoPrincipal.Text = "La jugada no prospera.";
+            }
+
+            actualizar_EstadoBoton("ESPERANDO");
+        }
+
+        void ataqueRival()
+        {
+            label_relatoPrincipal.Text = "¡Ataca el rival!";
+            tiempo_relatoPrincipal.Text = tiempo.Text;
+
+            bool gol = rnd.Next(100) < 25; // podés balancear
+
+            if (gol)
+            {
+                golesRival++;
+                actualizarMarcador();
+                label_relatoPrincipal.Text = "Gol del rival...";
+            }
+            else
+            {
+                label_relatoPrincipal.Text = "Se salva el equipo.";
+            }
+
+            actualizar_EstadoBoton("ESPERANDO");
+        }
+
+
+
         private void btn_jugarPartido_Click(object sender, EventArgs e)
         {
-            pantallaPrincipal.Visible = true;
-            panel1.Visible = false;
+            pantallaPrincipal.Visible = true; //quita pantalla pre-match 
+            panel1.Visible = false; //muestra la sección de relatos
             comenzarPartido();
         }
 
         private void timerPartido_Tick(object sender, EventArgs e)
         {
-            label1.Text = jugadaActual.ToString();
+            // label1.Text = jugadaActual.ToString();
             tiempoPartido++;
             tiempo.Text = tiempoPartido.ToString() + "'";
 
             if (tiempoPartido == 45)
             {
+                //acá un texto de FINAL DEL PRIMER TIEMPO + alguna info (opcional)
                 timerPartido.Stop();
                 timerEventos.Stop();
                 actualizar_EstadoBoton("SEGUNDO_TIEMPO");
@@ -227,6 +308,7 @@ namespace WinFormsApp4
             }
             if (tiempoPartido == 90)
             {
+                //y acá un texto de FINAL DEL PARTIDO + alguna info (opcional)
                 timerPartido.Stop();
                 timerEventos.Stop();
                 actualizar_EstadoBoton("FINAL");
@@ -236,8 +318,11 @@ namespace WinFormsApp4
 
         private void timerEventos_Tick(object sender, EventArgs e)
         {
+            //estas dos lineas hacen el corrimiento de relatos
             label_relatoSecundario.Text = label_relatoPrincipal.Text;
             tiempo_relatoSecundario.Text = tiempo_relatoPrincipal.Text;
+
+            //lanzo un evento
             lanzarEvento();
         }
 
@@ -258,13 +343,15 @@ namespace WinFormsApp4
             }
             if (estadoActual == EstadoBoton.Final)
             {
-                //aun no sabemos
+                jugar_again.Enabled = true;
             }
         }
 
         private void btn_Marcar_Click(object sender, EventArgs e)
         {
             QTE_TIRO.Visible = false;
+            golesNosotros++;
+            actualizarMarcador();
             displayRelato(true, TipoJugada.Tiro, true);
 
             // volver al estado de espera y seguir el partido
@@ -309,6 +396,12 @@ namespace WinFormsApp4
         private void Form1_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void jugar_again_Click(object sender, EventArgs e)
+        {
+            panel1.Visible=true;
+            //resetearPartido();
         }
     }
 }
